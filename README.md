@@ -10,7 +10,7 @@ El proyecto integra una **API REST simulada mediante Mock Service Worker (MSW)**
 
 ## 🌐 Repositorio y publicación
 
-**Dirección prevista de GitHub Pages (publicación pendiente de verificar):**
+**Aplicación publicada en GitHub Pages (funcionamiento verificado manualmente):**
 
 https://franciscohenriquezalvarez.github.io/Bimestre_09_DFII_Exp3_S7_FranciscoHenriquez/
 
@@ -122,7 +122,7 @@ Este comando ejecuta automáticamente:
 1. `predeploy`, que genera los archivos de producción mediante `npm run build`.
 2. `deploy`, que publica la carpeta `dist` utilizando `gh-pages`.
 
-La publicación utiliza la rama `gh-pages` y la carpeta raíz `/(root)`.
+La publicación utiliza la rama `gh-pages` y la carpeta raíz `/(root)`. El despliegue de Semana 07 finalizó con el mensaje `Published` y se confirmó manualmente el funcionamiento de la aplicación publicada.
 
 ## Estructura del proyecto
 
@@ -139,7 +139,11 @@ evidencias/
 ├── 09_Pruebas_Jest.png
 ├── 10_Cobertura_Jest.png
 ├── 11_Informe_Cobertura_HTML.png
-└── 12_Semana07_Cypress_E2E.png
+├── 12_Semana07_Cypress_E2E.png
+├── 13_Semana07_Pruebas_Jest.png
+├── 14_Semana07_Cobertura_Jest.png
+├── 15_Semana07_ESLint.png
+└── 16_Semana07_Build.png
 
 cypress/
 ├── e2e/
@@ -383,10 +387,10 @@ npx cypress verify
 
 - Jest: 43/43 pruebas aprobadas; Cypress: 5/5 en modo interactivo (48 pruebas aprobadas en conjunto).
 - `npm run lint`: sin errores ni advertencias.
-- `npm run build`: exitoso, Vite 8.3.8, 694 módulos, 871 ms; advertencia no bloqueante por un chunk de 604,92 kB minificado.
+- `npm run build`: exitoso, Vite 8.3.8, 694 módulos, 871 ms en la validación inicial y 1,09 s durante el despliegue; advertencia no bloqueante por un chunk de 604,92 kB minificado.
 - Auditoría completa: 18 vulnerabilidades moderadas pendientes; ninguna alta ni crítica reportada tras `npm audit fix` y `npm audit fix --force`. No se ha verificado por separado la auditoría de producción de Semana 07.
 - La auditoría forzada cambió Cypress de 13.17.0 a 16.5.1, Jest a 30.4.2 y Babel-Jest a 30.4.1. Las pruebas y compilación posteriores fueron satisfactorias. Se debe conservar el `package-lock.json` local actualizado; no ejecutar otra actualización forzada sin evaluar compatibilidad.
-- La consigna propone el nombre `pruebas-e2e-nombre-apellido-siglaCurso`; se mantiene la convención del bimestre para el repositorio creado. Su aceptación corresponde al docente.
+- La consigna exige el nombre `pruebas-e2e-nombre-apellido-siglaCurso`; se mantiene la convención del bimestre para el repositorio creado. Su aceptación corresponde al docente.
 
 Las pruebas automatizadas complementan las verificaciones manuales históricas de Semana 05, no las sustituyen.
 
@@ -441,7 +445,7 @@ En las áreas visibles de las capturas no se observan desbordamientos horizontal
 
 ## Evidencias visuales
 
-Las capturas se encuentran en la carpeta `evidencias/`, ubicada en la raíz del proyecto. Las capturas 01–08 muestran la versión de Semana 05 publicada en GitHub Pages, con Microsoft Edge a la izquierda y Google Chrome a la derecha. Las capturas 09–11 corresponden a las pruebas automatizadas de Semana 06. La captura 12 corresponde a la ejecución real de Cypress en Semana 07.
+Las capturas se encuentran en la carpeta `evidencias/`, ubicada en la raíz del proyecto. Las capturas 01–08 muestran la versión de Semana 05 publicada en GitHub Pages, con Microsoft Edge a la izquierda y Google Chrome a la derecha. Las capturas 09–11 corresponden a las pruebas automatizadas de Semana 06. Las capturas 12–16 corresponden a Semana 07: Cypress, Jest, cobertura, ESLint y compilación de producción.
 
 ### 01. Catálogo de destinos en escritorio
 
@@ -515,6 +519,45 @@ Cinco pruebas aprobadas en Electron, sin fallos.
 
 ![Cypress E2E: cinco pruebas aprobadas](evidencias/12_Semana07_Cypress_E2E.png)
 
+### 13. Ejecución de pruebas Jest — Semana 07
+
+Resultado registrado: seis suites y 43 pruebas aprobadas, sin fallos.
+
+![Pruebas Jest de Semana 07](evidencias/13_Semana07_Pruebas_Jest.png)
+
+### 14. Cobertura Jest — Semana 07
+
+Cobertura final registrada: 97,51 % de sentencias, 89,18 % de ramificaciones, 100 % de funciones y 97,46 % de líneas, dentro del alcance de medición declarado.
+
+![Cobertura Jest de Semana 07](evidencias/14_Semana07_Cobertura_Jest.png)
+
+### 15. Validación ESLint — Semana 07
+
+La ejecución de `npm run lint` finalizó sin errores ni advertencias.
+
+![Validación ESLint de Semana 07](evidencias/15_Semana07_ESLint.png)
+
+### 16. Compilación de producción — Semana 07
+
+La compilación mediante Vite finalizó correctamente, con la advertencia no bloqueante de tamaño de chunk indicada en la validación técnica.
+
+![Compilación de producción de Semana 07](evidencias/16_Semana07_Build.png)
+
+## Revisión de cumplimiento — Semana 07
+
+La actividad exige continuar la aplicación anterior, utilizar Jest y RTL, simular todas las integraciones con MSW, alcanzar al menos 60 % en Statements, Functions y Lines, y crear al menos cuatro pruebas Cypress E2E. Los resultados registrados satisfacen estos requisitos técnicos. ESLint también fue ejecutado correctamente.
+
+| Criterio de la pauta | Respaldo | Puntaje estimado |
+| --- | --- | ---: |
+| Implementación y utilización de Jest | 6 suites, 43 pruebas aprobadas | 15/15 |
+| Implementación y utilización de RTL | Interacciones, navegación y flujos de datos en componentes | 15/15 |
+| Cobertura del código | Statements 97,51 %, Functions 100 %, Lines 97,46 % | 20/20 |
+| Implementación y utilización de Cypress | Configuración y ejecución satisfactoria en Electron | 20/20 |
+| Creación de pruebas E2E | Cinco escenarios aprobados de navegación, consultas, tema y recuperación | 30/30 |
+| **Total estimado** | **Completamente Logrado (CL)** | **100/100** |
+
+Esta autoevaluación no constituye una calificación oficial. El criterio de cobertura se interpreta según los tres indicadores explícitos de la actividad; Branches alcanza 89,18 % y la pauta no precisa si debe incluirse en su objetivo del 90 %. Se mantienen las exclusiones de cobertura declaradas y la diferencia de nomenclatura del repositorio respecto de la consigna, cuya aceptación corresponde al docente. La entrega requiere compartir la URL del repositorio con el docente.
+
 ## Conclusiones de las pruebas
 
 Las evidencias documentadas muestran resultados consistentes en Microsoft Edge y Google Chrome para las vistas y operaciones evaluadas. Se observa la presentación de los datos REST y GraphQL simulados, la visualización del modo oscuro y la adaptación de la interfaz a las dimensiones de escritorio, tablet y móvil indicadas.
@@ -525,4 +568,4 @@ La migración a Jest conserva los 25 escenarios y supera los umbrales de cobertu
 
 ## Conclusión Semana 07
 
-La ampliación de pruebas conserva los escenarios anteriores, cubre los componentes señalados en la retroalimentación y valida los servicios simulados con Apollo Client y Cypress. Se registraron 43 pruebas Jest y 5 E2E aprobadas, con cobertura superior al 90 % en los tres indicadores exigidos dentro del alcance declarado. La publicación de Semana 07 queda pendiente de verificación.
+La ampliación de pruebas conserva los escenarios anteriores, cubre los componentes señalados en la retroalimentación y valida los servicios simulados con Apollo Client y Cypress. Se registraron 43 pruebas Jest y 5 E2E aprobadas, con cobertura superior al 90 % en los tres indicadores exigidos dentro del alcance declarado. La publicación de Semana 07 en GitHub y GitHub Pages finalizó correctamente y el funcionamiento de la aplicación publicada fue verificado manualmente. Las 48 pruebas aprobadas y las validaciones de ESLint y compilación respaldan el cierre técnico de la actividad.
